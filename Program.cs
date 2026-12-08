@@ -1,41 +1,77 @@
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+// Products data
+var products = new List<Product>
 {
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-var summaries = new[]
-{
-    "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    new Product(1, "Laptop", 2500m),
+    new Product(2, "Mouse", 50m),
+    new Product(3, "Keyboard", 120m)
 };
 
-app.MapGet("/weatherforecast", () =>
+// GET: Get all products
+app.MapGet("/products", () =>
 {
-    var forecast =  Enumerable.Range(1, 5).Select(index =>
-        new WeatherForecast
-        (
-            DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
-            Random.Shared.Next(-20, 55),
-            summaries[Random.Shared.Next(summaries.Length)]
-        ))
-        .ToArray();
-    return forecast;
-})
-.WithName("GetWeatherForecast");
+    return products;
+});
+
+// POST: Add a new product
+app.MapPost("/products", (Product product) =>
+{
+    products.Add(product);
+
+    return Results.Created(
+        $"/products/{product.Id}",
+        product
+    );
+});
+
+// GET: Get a product by ID
+app.MapGet("/products/{id}", (int id) =>
+{
+    var index = products.FindIndex(p => p.Id == id);
+
+    if (index == -1)
+    {
+        return Results.NotFound();
+    }
+
+    return Results.Ok(products[index]);
+});
+
+// PUT: Update a product
+app.MapPut("/products/{id}", (int id, Product updatedProduct) =>
+{
+    var index = products.FindIndex(p => p.Id == id);
+
+    if (index == -1)
+    {
+        return Results.NotFound();
+    }
+
+    products[index] = new Product(
+        id,
+        updatedProduct.Name,
+        updatedProduct.Price
+    );
+
+    return Results.Ok(products[index]);
+});
+
+// DELETE: Delete a product by ID
+app.MapDelete("/products/{id}", (int id) =>
+{
+    var index = products.FindIndex(p => p.Id == id);
+
+    if (index == -1)
+    {
+        return Results.NotFound();
+    }
+
+    products.RemoveAt(index);
+    return Results.NoContent();
+});
 
 app.Run();
-
-record WeatherForecast(DateOnly Date, int TemperatureC, string? Summary)
-{
-    public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-}
+record Product(int Id, string Name, decimal Price);

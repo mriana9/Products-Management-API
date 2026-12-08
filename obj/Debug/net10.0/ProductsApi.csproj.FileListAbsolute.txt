@@ -31,3 +31,4 @@ C:\Users\actc\Desktop\C-Sharp\ProductsApi\obj\Debug\net10.0\refint\ProductsApi.d
 C:\Users\actc\Desktop\C-Sharp\ProductsApi\obj\Debug\net10.0\ProductsApi.pdb
 C:\Users\actc\Desktop\C-Sharp\ProductsApi\obj\Debug\net10.0\ProductsApi.genruntimeconfig.cache
 C:\Users\actc\Desktop\C-Sharp\ProductsApi\obj\Debug\net10.0\ref\ProductsApi.dll
+C:\Users\actc\Desktop\C-Sharp\ProductsApi\obj\Debug\net10.0\ProductsApi.sourcelink.json
