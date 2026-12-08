@@ -5,8 +5,8 @@ var app = builder.Build();
 // Products data
 var products = new List<Product>
 {
-    new Product(1, "Laptop", 2500m),
-    new Product(2, "Mouse", 50m),
+    new Product(1, "Laptop", 3500m),
+    new Product(2, "Mouse", 150m),
     new Product(3, "Keyboard", 120m)
 };
 
@@ -14,17 +14,6 @@ var products = new List<Product>
 app.MapGet("/products", () =>
 {
     return products;
-});
-
-// POST: Add a new product
-app.MapPost("/products", (Product product) =>
-{
-    products.Add(product);
-
-    return Results.Created(
-        $"/products/{product.Id}",
-        product
-    );
 });
 
 // GET: Get a product by ID
@@ -38,6 +27,17 @@ app.MapGet("/products/{id}", (int id) =>
     }
 
     return Results.Ok(products[index]);
+});
+
+// POST: Add a new product
+app.MapPost("/products", (Product product) =>
+{
+    products.Add(product);
+
+    return Results.Created(
+        $"/products/{product.Id}",
+        product
+    );
 });
 
 // PUT: Update a product
