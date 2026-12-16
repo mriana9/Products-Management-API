@@ -7,22 +7,14 @@ namespace ProductsApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
-public class ProductsController : ControllerBase
+public class ProductsController(IProductService service) : ControllerBase
 {
-    private readonly IProductService _service;
-
-    // Constructor Injection
-    public ProductsController(IProductService service)
-    {
-        _service = service;
-    }
-
     // GET: api/products
     // Get all products
     [HttpGet]
     public IActionResult GetAll()
     {
-        return Ok(_service.GetAll());
+        return Ok(service.GetAll());
     }
 
     // GET: api/products/{id}
@@ -30,7 +22,7 @@ public class ProductsController : ControllerBase
     [HttpGet("{id}")]
     public IActionResult GetById(int id)
     {
-        var product = _service.GetById(id);
+        var product = service.GetById(id);
 
         if (product is null)
         {
@@ -45,7 +37,7 @@ public class ProductsController : ControllerBase
     [HttpPost]
     public IActionResult Create(CreateProductDto dto)
     {
-        var product = _service.Create(dto);
+        var product = service.Create(dto);
 
         return CreatedAtAction(
             nameof(GetById),
@@ -59,7 +51,7 @@ public class ProductsController : ControllerBase
     [HttpPut("{id}")]
     public IActionResult Update(int id, UpdateProductDto dto)
     {
-        var product = _service.Update(id, dto);
+        var product = service.Update(id, dto);
 
         if (product is null)
         {
@@ -74,7 +66,7 @@ public class ProductsController : ControllerBase
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
-        var deleted = _service.Delete(id);
+        var deleted = service.Delete(id);
 
         if (!deleted)
         {
