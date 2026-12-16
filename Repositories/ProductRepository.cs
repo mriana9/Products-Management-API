@@ -13,6 +13,9 @@ public class ProductRepository : IProductRepository
         new Product(3, "Keyboard", 120m)
     };
 
+    // Incremental ID generator
+    private int _nextId = 4;
+
     // Get all products
     public List<Product> GetAll()
     {
@@ -23,6 +26,12 @@ public class ProductRepository : IProductRepository
     public Product? GetById(int id)
     {
         return products.Find(p => p.Id == id);
+    }
+
+    // Generate the next available ID
+    public int GenerateId()
+    {
+        return _nextId++;
     }
 
     // Add a new product

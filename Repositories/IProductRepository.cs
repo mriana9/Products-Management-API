@@ -11,6 +11,9 @@ public interface IProductRepository
     // Get a product by ID
     Product? GetById(int id);
 
+    // Generate a new incremental ID
+    int GenerateId();
+
     // Add a new product
     void Add(Product product);
 

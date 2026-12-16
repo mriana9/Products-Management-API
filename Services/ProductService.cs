@@ -38,11 +38,7 @@ public class ProductService : IProductService
     // Create a new product
     public ProductDto Create(CreateProductDto dto)
     {
-        var products = _repository.GetAll();
-
-        var newId = products.Count == 0
-            ? 1
-            : products.Max(p => p.Id) + 1;
+        var newId = _repository.GenerateId();
 
         var product = new Product(
             newId,
@@ -52,7 +48,11 @@ public class ProductService : IProductService
 
         _repository.Add(product);
 
-        return new ProductDto(product.Id, product.Name, product.Price);
+        return new ProductDto(
+            product.Id,
+            product.Name,
+            product.Price
+        );
     }
 
     // Update an existing product

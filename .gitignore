@@ -1,11 +1,48 @@
 
 # Build output
-bin/
-obj/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
 # Visual Studio Code
 .vscode/
 
 # User-specific files
-*.user
-*.suo
+*.rsuser
+*.sln.ide
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+
+# Test results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+
+# NuGet packages
+*.nupkg
+.nuget/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Publish output
+publish/
+artifacts/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+secrets.json
