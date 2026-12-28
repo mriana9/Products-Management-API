@@ -38,13 +38,11 @@ public class ProductService : IProductService
     // Create a new product
     public ProductDto Create(CreateProductDto dto)
     {
-        var newId = _repository.GenerateId();
-
-        var product = new Product(
-            newId,
-            dto.Name,
-            dto.Price
-        );
+        var product = new Product
+        {
+            Name = dto.Name,
+            Price = dto.Price
+        };
 
         _repository.Add(product);
 
@@ -65,18 +63,15 @@ public class ProductService : IProductService
             return null;
         }
 
-        var updatedProduct = new Product(
-            id,
-            dto.Name,
-            dto.Price
-        );
+        product.Name = dto.Name;
+        product.Price = dto.Price;
 
-        _repository.Update(updatedProduct);
+        _repository.Update(product);
 
         return new ProductDto(
-            updatedProduct.Id,
-            updatedProduct.Name,
-            updatedProduct.Price
+            product.Id,
+            product.Name,
+            product.Price
         );
     }
 

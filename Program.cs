@@ -1,21 +1,21 @@
-
+using Microsoft.EntityFrameworkCore;
+using ProductsApi.Data;
 using ProductsApi.Repositories;
 using ProductsApi.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Register Controllers
 builder.Services.AddControllers();
 
-// Register Repository
-builder.Services.AddSingleton<IProductRepository, ProductRepository>();
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlite("Data Source=products.db"));
 
-// Register Service
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+
 builder.Services.AddScoped<IProductService, ProductService>();
 
 var app = builder.Build();
 
-// Map Controller endpoints
 app.MapControllers();
 
 app.Run();

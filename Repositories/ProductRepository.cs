@@ -1,68 +1,56 @@
 
+using Microsoft.EntityFrameworkCore;
+using ProductsApi.Data;
 using ProductsApi.Models;
 
 namespace ProductsApi.Repositories;
 
 public class ProductRepository : IProductRepository
 {
-    // In-memory products storage
-    private readonly List<Product> products = new()
-    {
-        new Product(1, "Laptop", 2500m),
-        new Product(2, "Mouse", 50m),
-        new Product(3, "Keyboard", 120m)
-    };
+    private readonly AppDbContext _context;
 
-    // Incremental ID generator
-    private int _nextId = 4;
+    public ProductRepository(AppDbContext context)
+    {
+        _context = context;
+    }
 
     // Get all products
     public List<Product> GetAll()
     {
-        return products;
+        return _context.Products.ToList();
     }
 
     // Get a product by ID
     public Product? GetById(int id)
     {
-        return products.Find(p => p.Id == id);
-    }
-
-    // Generate the next available ID
-    public int GenerateId()
-    {
-        return _nextId++;
+        return _context.Products.Find(id);
     }
 
     // Add a new product
     public void Add(Product product)
     {
-        products.Add(product);
+        _context.Products.Add(product);
+        _context.SaveChanges();
     }
 
     // Update an existing product
     public void Update(Product product)
     {
-        var index = products.FindIndex(p => p.Id == product.Id);
-
-        if (index == -1)
-        {
-            return;
-        }
-
-        products[index] = product;
+        _context.Products.Update(product);
+        _context.SaveChanges();
     }
 
     // Delete a product by ID
     public void Delete(int id)
     {
-        var index = products.FindIndex(p => p.Id == id);
+        var product = _context.Products.Find(id);
 
-        if (index == -1)
+        if (product is null)
         {
             return;
         }
 
-        products.RemoveAt(index);
+        _context.Products.Remove(product);
+        _context.SaveChanges();
     }
 }

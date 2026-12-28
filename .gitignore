@@ -46,3 +46,13 @@ artifacts/
 .env.*
 !.env.example
 secrets.json
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local application settings
+appsettings.Local.json
