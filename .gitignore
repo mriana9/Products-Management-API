@@ -56,3 +56,6 @@ secrets.json
 
 # Local application settings
 appsettings.Local.json
+
+*.pfx
+*.p12

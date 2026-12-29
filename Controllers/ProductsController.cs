@@ -2,11 +2,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ProductsApi.DTOs;
 using ProductsApi.Services;
+using Microsoft.AspNetCore.Authorization;
+
 
 namespace ProductsApi.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class ProductsController(IProductService service) : ControllerBase
 {
     // GET: api/products
@@ -63,6 +66,7 @@ public class ProductsController(IProductService service) : ControllerBase
 
     // DELETE: api/products/{id}
     // Delete a product by ID
+    [Authorize(Roles = "Admin")]
     [HttpDelete("{id}")]
     public IActionResult Delete(int id)
     {
